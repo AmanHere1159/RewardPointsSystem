@@ -1,0 +1,111 @@
+{
+  "swaggerDefinition": {
+    "openapi": "3.0.0",
+    "info": {
+      "title": "Reward Points System",
+      "version": "1.0.0",
+      "description": "API documentation for the Reward Points System"
+    },
+    "servers": [
+      {
+        "url": "http://localhost:5013/api"
+      }
+    ],
+    "components": {
+  "schemas": {
+    "userinfo": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "integer",
+          "example": 1
+        },
+        "userName": {
+          "type": "string",
+          "example": "Jack"
+        },
+        "userEmail": {
+          "type": "string",
+          "example": "Jack@example.com"
+        },
+        "bankBalance": {
+          "type": "decimal",
+          "example": "1200.00"
+        }
+      },
+      "required": ["userId", "userName", "usermail","bankBalace"]
+    },
+    "rewardpoints": {
+      "type": "object",
+      "properties": {
+         "rewardId": {
+          "type": "integer",
+          "example": 1
+        },
+        "userId": {
+          "type": "integer",
+          "example": 1
+        },
+        "pointsEarned": {
+          "type": "integer",
+          "example": 100
+        },
+        "pointsRedeemed": {
+          "type": "integer",
+          "example": 20
+        },
+        "transactionDate": {
+          "type": "string",
+          "format": "date",
+          "example": "2024-01-15"
+        }
+      },
+      "required": ["rewardId","userId", "pointsEarned", "pointsRedeemed", "transactionDate"]
+    },
+        "transactions": {
+      "type": "object",
+      "properties": {
+         "transaction_id": {
+          "type": "integer",
+          "example": 1
+        },
+        "userId": {
+          "type": "integer",
+          "example": 1
+        },
+        "transactionAmount": {
+          "type": "decimal",
+          "example": 100.00
+        },
+        "transactionDate": {
+          "type": "string",
+          "format": "date",
+          "example": "2024-01-15"
+        },    
+        "transactionType": {
+          "type": "string",
+          "example": "PhonePay,Paytm"
+        },    
+        "balanceBefore": {
+          "type": "decimal",
+          "example": 200.00
+        }
+        ,    
+        "balanceAfter": {
+          "type": "decimal",
+          "example": 300.00
+        },    
+        "description": {
+          "type": "string",
+          "example": "Gaming PC,Clothes etc"
+        }
+      },
+      "required": ["transaction_id","userId", "transactionAmount", "transactionDate", "transactionType","balanceBefore","balanceAfter","description"]
+    }
+  }
+}
+
+  },
+  "apis": ["./router/*.js"]
+
+}
