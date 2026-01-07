@@ -5,6 +5,7 @@ const {
   payment,
   paymentByRewardPoints,
   checkRewardPoints,
+  paymentByMoney,
 } = require("../Controller/transactionController");
 const router = express.Router();
 
@@ -440,7 +441,7 @@ router.get("/Transactions", readAllTransaction);
  *                   example: "Internal server error"
  */
 
-router.post("/Transactions/:amount", payment);
+router.post("/Transactions/:amount", paymentByMoney);
 
 /**
  * @swagger

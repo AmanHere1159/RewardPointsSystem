@@ -1,6 +1,11 @@
 const DB = require("../DatabasePool/transactionPool");
+exports.checkerUserIdInUserinfo = async (userId)=>{
+      const checkerQuery = `SELECT * FROM userinfo WHERE userId=?`;
+    const [checkerResult] = await DB.query(checkerQuery, [userId]);
+    return checkerResult;
+}
 
-exports.cherkUserId = async (userId, amount) => {
+exports.checkUserId = async (userId, amount) => {
   try {
     const readQuery = `SELECT * FROM userinfo Where userId=?`;
     const [readUser] = await DB.query(readQuery, [userId]);

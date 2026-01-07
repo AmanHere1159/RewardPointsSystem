@@ -4,10 +4,12 @@ const {addRewardPoints,
   deductedRewardPoint,
   readRewardPoints,
   rewardPointsTypeChecker,} = require("../Functions/rewardFunctions");
-const {makeTransactionFunction, decimalChecker, decimalCheckerPayment} = require("../Functions/transactionsFunctions");
+const {makeTransactionFunction, decimalChecker, decimalCheckerPayment, actualTransaction, makeTransaction} = require("../Functions/transactionsFunctions");
 const {
   cherkUserId,
   deductedBankBalance,
+  checkerUserIdInUserinfo,
+  checkUserId,
 } = require("../Functions/userinfoFunctions");
 // creating a transaction
 const createTransaction = async (dataToSend) => {
@@ -21,30 +23,10 @@ const createTransaction = async (dataToSend) => {
       return updateddataToSend
     }
     // check if the userId exists
-    const checkerQuery = `SELECT * FROM userinfo WHERE userId=?`;
-    const [checkerResult] = await DB.query(checkerQuery, [updateddataToSend.userId]);
+    const checkerResult=await checkerUserIdInUserinfo(updateddataToSend.userId)
     // if userId exists in userinfo only then the transactio will be made
     if (checkerResult.length > 0) {
-      const {
-        userId,
-        transactionAmount,
-        transactionType,
-        balanceBefore,
-        balanceAfter,
-        description,
-      } = updateddataToSend;
-      console.log("inside the DAL DATATOSAEND is =>", updateddataToSend);
-      const query = `INSERT INTO transactions (userId, transactionAmount, transactionType,
-     balanceBefore, balanceAfter ,description) VALUES (?,?,?,?,?,?)`;
-      const values = [
-        userId,
-        transactionAmount,
-        transactionType,
-        balanceBefore,
-        balanceAfter,
-        description,
-      ];
-      const [result] = await DB.query(query, values);
+    const result = await actualTransaction(updateddataToSend);
       if (result.affectedRows > 0) {
         return 200;
       }
@@ -90,10 +72,10 @@ const payment = async (dataToSend) => {
     if (amount === price) {
       try {
         // check if the user exists with the given userId
-        const ans = await cherkUserId(userId, amount);
+        const ans = await checkUserId(userId, amount);
         if (ans.length > 0) {
           // make transaction with the given data
-          const writeTransaction = await makeTransactionFunction(
+          const writeTransaction = await makeTransaction(
             ans,
             updateddataToSend
           );

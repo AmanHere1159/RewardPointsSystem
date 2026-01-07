@@ -85,7 +85,7 @@ exports.readAllTransaction = async (req, res) => {
   }
 };
 // deduct amount(Money) form the before and
-exports.payment = async (req, res) => {
+exports.paymentByMoney = async (req, res) => {
   try {
     const { url } = req;
     let amount = url.split("/").pop();

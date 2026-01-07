@@ -40,12 +40,12 @@ exports.addRewardPoints = async (userId, amount) => {
 };
 exports.deductedRewardPoint = async (
   userId,
-  RewardPoints,
-  buyForRewardPoints
+  rewardPoints,
+  rewardPointsPrice
 ) => {
   try {
     // when enterd amount and rewardPoints for product are equal
-    if (RewardPoints == buyForRewardPoints) {
+    if (rewardPoints == rewardPointsPrice) {
       const readRewardPoints = `SELECT pointsEarned,pointsRedeemed FROM rewardpoints 
     WHERE userId=?   ORDER BY rewardId DESC LIMIT 1`;
       const [readSingleUserReward] = await DB.query(readRewardPoints, [userId]);
@@ -53,10 +53,10 @@ exports.deductedRewardPoint = async (
       if (readSingleUserReward.length > 0) {
         let pointsEarned = readSingleUserReward[0].pointsEarned;
         // rewardpoints user have and reward points to spend
-        if (pointsEarned > RewardPoints || pointsEarned == RewardPoints) {
-          pointsEarned = pointsEarned - RewardPoints;
+        if (pointsEarned > rewardPoints || pointsEarned == rewardPoints) {
+          pointsEarned = pointsEarned - rewardPoints;
           const pointsRedeemed =
-            readSingleUserReward[0].pointsRedeemed + RewardPoints;
+            readSingleUserReward[0].pointsRedeemed + rewardPoints;
 
           const query = `INSERT INTO rewardpoints  (userId,pointsEarned,pointsRedeemed) VALUES(?,?,?)`;
           const values = [userId, pointsEarned, pointsRedeemed];
@@ -68,7 +68,7 @@ exports.deductedRewardPoint = async (
          else if (pointsEarned === 0) {
           return 17; //not enough rewardPoints
         }
-          else if (pointsEarned < RewardPoints) {
+          else if (pointsEarned < rewardPoints) {
           return 21; //not enough rewardPoints
         }
 
@@ -78,11 +78,11 @@ exports.deductedRewardPoint = async (
       }
     }
     // when enterd amount of reward points is greater than rewardPoints for product
-    else if (RewardPoints > buyForRewardPoints) {
+    else if (rewardPoints > rewardPointsPrice) {
       return 12;
     }
     // when enterd amount of reward points is lower than rewardPoints for product
-    else if (RewardPoints < buyForRewardPoints) {
+    else if (rewardPoints < rewardPointsPrice) {
       return 13;
     }
   } catch (error) {
