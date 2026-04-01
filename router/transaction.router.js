@@ -811,4 +811,37 @@ router.post("/Rewards/:points", paymentByRewardPoints);
 
 router.get("/Rewards/:points", checkRewardPoints);
 
+/**
+ * @swagger
+ * /hello:
+ *   get:
+ *     summary: Hello user
+ *     description: A simple greeting endpoint that returns "Hello user".
+ *     responses:
+ *       200:
+ *         description: Greeting message returned successfully.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: "OK"
+ *                 code:
+ *                   type: integer
+ *                   example: 200
+ *                 message:
+ *                   type: string
+ *                   example: "Hello user"
+ */
+
+router.get("/hello", (req, res) => {
+  res.status(200).json({
+    status: "OK",
+    code: 200,
+    message: "Hello user",
+  });
+});
+
 module.exports = router;
